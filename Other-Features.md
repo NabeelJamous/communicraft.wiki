@@ -202,7 +202,9 @@ public class QuoteServiceImpl implements ExternalAPIService {
 ![](https://github.com/NabeelJamous/communicraft/blob/master/wiki_images/Screenshot%202024-04-02%20232916.png)
 
 
-
 # Summary
 In conclusion, this project is for the community, we want to help enhance the craftsmanship in order to produce better products that benefits everyone.
 
+
+#Future Work 
+We might implement a task estimation service using NLP (Natural Language Processing) from OpenAI API.
