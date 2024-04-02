@@ -1,11 +1,17 @@
 # Introduction
 This project aims to provide a better communication between craftsmen in the community, it enables them to work on projects together, plan, collborate and share resources, they can join projects based on their skill and have tasks assigned to them by leaders all through API'S and a whole bunch of features that you are going to see!
 
+# Requirements Analysis
+We anaylzed the requirements and desgined our UML Class Diagram.
+-- here i will put the uml photo
+
+
+
 # Architecture
 The architecture style we used for this project is the [Layered Architecure](https://cs.uwaterloo.ca/~m2nagapp/courses/CS446/1195/Arch_Design_Activity/Layered.pdf), we analyzed the project requirements and concluded that it's the best fit for our project, because we needed a controller layer that interacts with the requests coming to the server and sending back a response, we needed a model layer to put our dto's and entities in, and the service layer that implements all the services and business logic. and the repository layer that communicates with the database layer. So in summary the flow of control is like this: the controller revieves the request, extracts the data from it and passes it to the service layer, the service layer handles the business logic and executes the required functionality by communicationg with the model layer, the model layer then communicates with the repository layer that gets the data from the database and then passes the response all the way back to the controller layer.
 
 # Technologies 
-We used [Java Spring Boot](https://spring.io/projects/spring-boot) to create this project, we used it because Java is our favourite language and we took it as a chance to learn a new skill which is Spring Boot, and throught this journey we found out how easy this framework is and how resoureful and impactful it is, it has a lot of **annotations** that you can use that replaces a lot of code. I will list some of its advantages from their website:
+We used [Java Spring Boot](https://spring.io/projects/spring-boot) to create this project, we used it because Java is our favourite language and because we wanted to use the [Object Oriented Programming Pradigm](https://www.spiceworks.com/tech/devops/articles/object-oriented-programming/) because we organized everything into packages and classes, we took it as a chance to learn a new skill which is Spring Boot, and throught this journey we found out how easy this framework is and how resoureful and impactful it is, it has a lot of **annotations** that you can use that replaces a lot of code. I will list some of its advantages from their website:
 
 * Rapid Development: Spring Boot provides a range of tools and features that simplify the development process, allowing developers to quickly set up and configure applications without the need for extensive boilerplate code.
 
@@ -23,7 +29,7 @@ We used [Java Spring Boot](https://spring.io/projects/spring-boot) to create thi
 
 * Community and Support: Spring Boot has a large and active community of developers, which means that developers can easily find documentation, tutorials, and community support for any issues they encounter during development.
 
-We used [Inelliji](https://www.jetbrains.com/idea/?var=1) as our IDE, [MySQL phpMyAdmin](https://www.phpmyadmin.net/) database, and [Postman](https://www.postman.com/) for api testing and documentation.
+We used [Inelliji](https://www.jetbrains.com/idea/?var=1) as our IDE, [MySQL phpMyAdmin](https://www.phpmyadmin.net/) database, [drawio](https://www.drawio.com/) for UML, and [Postman](https://www.postman.com/) for api testing and documentation.
 
 
 
