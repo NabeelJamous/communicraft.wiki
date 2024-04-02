@@ -127,3 +127,83 @@ Example:
 
 
 
+# Email Service
+
+We added an email service to our system, that sends an email in four cases:
+1. When a craftsman joins a project, the leader recieves an email notification.
+2. When a leader assigns a task to a team member, the team member recieves an email notification.
+3. When a team member finishes a task, the leader recieves an email notification.
+4. When a buyer buys a project, all admins recieve an email notification.
+
+```Java
+@Service
+@RequiredArgsConstructor
+/*
+ * The EmailService class provides email-related services.
+ */
+public class EmailServiceImpl implements EmailService {
+    private static final Logger LOGGER = LoggerFactory.getLogger(EmailServiceImpl.class);
+    private final JavaMailSender mailSender;
+    /**
+     * Sends an email message.
+     * This method sends an email message with the specified subject and body
+     * It uses the configured mail sender to send the email. The email is sent from a fixed sender email address.
+     *
+     * @param toEmail the recipient email address
+     * @param subject the subject of the email
+     * @param body the body content of the email
+     */
+    @Override
+    public void sendEmail(String toEmail, String subject, String body) {
+        SimpleMailMessage message = new SimpleMailMessage();
+        message.setFrom("communicraftt@gmail.com");
+        message.setTo(toEmail);
+        message.setText(body);
+        message.setSubject(subject);
+        mailSender.send(message);
+        LOGGER.info("sending email..");
+    }
+}
+
+```
+
+### Example of the email:
+
+![](https://github.com/NabeelJamous/communicraft/blob/master/wiki_images/Screenshot%202024-04-02%20232251.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# External API's
+
+We integrated an external api, called [ZenQuotes API](https://docs.zenquotes.io/zenquotes-documentation/) which has a bunch of different type of motivational quotes
+
+
