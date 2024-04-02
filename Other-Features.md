@@ -113,7 +113,7 @@ We injected a LOGGER for each class, and added a LOGGER.INFO + LOGGER.ERROR to s
 
 # Roles
 
-As mentioned in the User Profile, there are three roles in our system : (ADMIN,CRAFTSMEN,BUYER), and each role has exclusive access:
+As mentioned in the [User Profile](#UserProfile), there are three roles in our system : (ADMIN,CRAFTSMEN,BUYER), and each role has exclusive access:
 * admins can add projects, assign leaders to projects, delete users, retrieve all users, add crafts.
 * craftsmen can find projects with skill matching, join projects, all material services, and craftsmen leaders can create and assign tasks.
 * buyers can find finished projects and buy them.
