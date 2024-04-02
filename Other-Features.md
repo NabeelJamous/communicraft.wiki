@@ -206,5 +206,5 @@ public class QuoteServiceImpl implements ExternalAPIService {
 In conclusion, this project is for the community, we want to help enhance the craftsmanship in order to produce better products that benefits everyone.
 
 
-#Future Work 
+# Future Work 
 We might implement a task estimation service using NLP (Natural Language Processing) from OpenAI API.
