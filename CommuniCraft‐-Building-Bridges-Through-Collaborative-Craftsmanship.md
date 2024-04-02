@@ -23,6 +23,8 @@ We used [Java Spring Boot](https://spring.io/projects/spring-boot) to create thi
 
 * Community and Support: Spring Boot has a large and active community of developers, which means that developers can easily find documentation, tutorials, and community support for any issues they encounter during development.
 
+We used [Inelliji](https://www.jetbrains.com/idea/?var=1) as our IDE, [MySQL phpMyAdmin](https://www.phpmyadmin.net/) database, and [Postman](https://www.postman.com/) for api testing and documentation.
+
 
 
 
