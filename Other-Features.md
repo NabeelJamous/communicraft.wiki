@@ -173,37 +173,32 @@ public class EmailServiceImpl implements EmailService {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # External API's
 
-We integrated an external api, called [ZenQuotes API](https://docs.zenquotes.io/zenquotes-documentation/) which has a bunch of different type of motivational quotes
+We integrated an external api, called [ZenQuotes API](https://docs.zenquotes.io/zenquotes-documentation/) which has a bunch of different type of motivational quotes.
+* These quotes are sent to team members when they recieve a task.
+
+```Java
+@Service
+/*
+ * The QuoteService class provides Quote-related services.
+ */
+public class QuoteServiceImpl implements ExternalAPIService {
+    private static final String API_URL = "https://zenquotes.io/api/random/";
+    public QuoteResponse getRandomQuote() {
+        RestTemplate restTemplate = new RestTemplate();
+        QuoteResponse[] quoteResponses = restTemplate.getForObject(API_URL, QuoteResponse[].class);
+        if (quoteResponses != null && quoteResponses.length > 0) {
+            return quoteResponses[0];
+        } else {
+            return null;
+        }
+    }
+}
+```
+
+### Example: 
+
+![](https://github.com/NabeelJamous/communicraft/blob/master/wiki_images/Screenshot%202024-04-02%20232916.png)
 
 
