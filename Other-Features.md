@@ -25,9 +25,105 @@
  ![](https://github.com/NabeelJamous/communicraft/blob/master/wiki_images/Screenshot%202024-04-02%20221233.png)
 
 # Error Handling and Logging:
+### Error Handling:
 
 Our system handles exceptions and errors by using the @ExceptionHandler annotation, we defined 3 exceptions in our system which are
 
 ![](https://github.com/NabeelJamous/communicraft/blob/master/wiki_images/Screenshot%202024-04-02%20224943.png)
 
+So whenever any of these excpeions occur, the system sends the correct response on Postman.
 We have 2 exception handlers, one for the Access Denied and one for the other excpetions
+
+### ExceptionsHandler:
+``` Java
+@ControllerAdvice
+public class CustomExceptionHandler {
+    @ExceptionHandler(AlreadyExistsException.class)
+    public ResponseEntity<String> handleAlreadyExists(AlreadyExistsException e){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+    }
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<String> handleArguments(MethodArgumentNotValidException e){
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(e.getMessage());
+    }
+
+    @ExceptionHandler(LoginFailedException.class)
+    public ResponseEntity<String> handleLoginFailedException(LoginFailedException e){
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(e.getMessage());
+    }
+
+   @ExceptionHandler(NotFoundException.class)
+    public ResponseEntity<String> handleNotFoundException(NotFoundException e){
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+   }
+
+   @ExceptionHandler(NoSuchElementException.class)
+    public ResponseEntity<String> handleNoSuchElementException(NoSuchElementException e){
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+   }
+
+   @ExceptionHandler(SQLIntegrityConstraintViolationException.class)
+   public ResponseEntity<String> handleSQLIntegrityConstraintViolationException(SQLIntegrityConstraintViolationException e){
+       return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+   }
+
+} 
+
+```
+### AccessDeniedHandler
+
+``` Java
+@Component
+public class CustomAccessDeniedHandler implements AccessDeniedHandler {
+
+    @Override
+    public void handle(HttpServletRequest request, HttpServletResponse response,
+                       AccessDeniedException accessDeniedException) throws IOException {
+
+        response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+        response.setContentType("application/json");
+        String errorMessage = "Access denied. You are not authorized to access this resource.";
+
+        ObjectMapper objectMapper = new ObjectMapper();
+        String responseBody = objectMapper.writeValueAsString(errorMessage);
+
+        PrintWriter writer = response.getWriter();
+        writer.write(responseBody);
+        writer.flush();
+    }
+}
+
+```
+### Logging:
+
+We injected a LOGGER for each class, and added a LOGGER.INFO + LOGGER.ERROR to show some information on the console for the LOG file.
+
+### Example:
+``` Java
+@PostMapping("/register")
+    public ResponseEntity<String> register(@Valid @RequestBody RegisterDto registerDto) throws AlreadyExistsException {
+
+        authService.register(registerDto);
+
+        LOGGER.info("registering {}", registerDto.getUserName());
+        return ResponseEntity.ok().body("User Created Successfully!");
+    }
+```
+
+
+# Roles
+
+As mentioned in the User Profile, there are three roles in our system : (ADMIN,CRAFTSMEN,BUYER), and each role has exclusive access:
+* admins can add projects, assign leaders to projects, delete users, retrieve all users, add crafts.
+* craftsmen can find projects with skill matching, join projects, all material services, and craftsmen leaders can create and assign tasks.
+* buyers can find finished projects and buy them.
+
+* We implemented this by using the @PreAuthorize annotation
+Example:
+``` Java
+ @PreAuthorize("hasAuthority('CRAFTSMAN')")
+```
+
+
+
+
