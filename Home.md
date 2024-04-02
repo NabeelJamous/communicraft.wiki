@@ -1,1 +1,0 @@
-# CommuniCraft wiki
