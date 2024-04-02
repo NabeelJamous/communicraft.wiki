@@ -3,7 +3,8 @@ This project aims to provide a better communication between craftsmen in the com
 
 # Requirements Analysis
 We anaylzed the requirements and desgined our UML Class Diagram.
--- here i will put the uml photo
+
+![](https://github.com/NabeelJamous/communicraft/blob/master/wiki_images/image.png)
 
 
 
