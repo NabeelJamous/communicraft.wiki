@@ -19,7 +19,7 @@
 6. Otherwise we update the security context holder and set this connected user, we tell the rest of our filter chain that this user is now authintaced and we update the authenitcaton manager, then it will automatically dispatch the request and send it to DispatcherServlet which will send the request to the Controller which calls the corresponding service to do the required functionality of the request.
 
 
-### For privacy, the password is signed and encrypted using HS256 algortith, so no one can decrypt it, this is our secuirty package:
+### For privacy, the password is signed and encrypted using HS256 algorithm, so no one can decrypt it, this is our secuirty package:
 
 
  ![](https://github.com/NabeelJamous/communicraft/blob/master/wiki_images/Screenshot%202024-04-02%20221233.png)
